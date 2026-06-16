@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+  ClimaSense — Tela: Aprender
+  ============================
+  Biblioteca de conteúdo educativo sobre mudanças climáticas
+  e ODS 13. Cards temáticos organizados por categoria;
+  cada card leva à tela de leitura (artigo.html).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimaSense — Aprender</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Cabeçalho hero da seção ── */
+    .edu-hero {
+      flex-shrink: 0;
+      background: var(--color-brand-dark);
+      padding: 12px 18px 18px;
+      color: var(--color-white);
+    }
+
+    .edu-hero h2 { font-size: 19px; font-weight: 700; }
+    .edu-hero p  { font-size: 12px; opacity: 0.70; margin-top: 3px; }
+
+    /* ── Grade de cards educativos ── */
+    .edu-grid { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+
+    .edu-row { display: flex; gap: 10px; }
+
+    .edu-card {
+      flex: 1;
+      background: var(--color-white);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      display: block;
+    }
+
+    .edu-card__thumb {
+      height: 80px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+    }
+
+    /* Cores de fundo por categoria temática */
+    .edu-card__thumb--green  { background: #D1FAE5; }
+    .edu-card__thumb--blue   { background: var(--color-info-light); }
+    .edu-card__thumb--yellow { background: var(--color-warning-light); }
+    .edu-card__thumb--pink   { background: #FCE7F3; }
+    .edu-card__thumb--orange { background: #FFEDD5; }
+
+    .edu-card__info     { padding: 10px 12px; }
+    .edu-card__category { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-brand-mid); }
+    .edu-card__title    { font-size: 13px; font-weight: 600; color: var(--color-gray-800); margin-top: 2px; }
+    .edu-card__desc     { font-size: 11px; color: var(--color-gray-400); margin-top: 3px; line-height: 1.35; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="../index.html"         >⏺ Splash</a>
+    <a href="home.html"          >🏠 Início</a>
+    <a href="alertas.html"       >🔔 Alertas</a>
+    <a href="detalhe-alerta.html">⚠ Detalhe Alerta</a>
+    <a href="mapa.html"          >🗺 Mapa</a>
+    <a href="aprender.html" class="active">📚 Aprender</a>
+    <a href="artigo.html"        >📖 Artigo</a>
+    <a href="reportar.html"      >📝 Reportar</a>
+    <a href="perfil.html"        >👤 Perfil</a>
+  </nav>
+
+  <main class="device">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="icons">●●● WiFi 🔋</div>
+    </div>
+
+    <div class="edu-hero">
+      <h2>Aprender</h2>
+      <p>Conteúdo verificado sobre clima e ação local</p>
+    </div>
+
+    <div class="screen-content">
+      <div class="edu-grid">
+
+        <div class="edu-row">
+          <a href="artigo.html" class="edu-card">
+            <div class="edu-card__thumb edu-card__thumb--green">🌡</div>
+            <div class="edu-card__info">
+              <div class="edu-card__category">ODS 13</div>
+              <div class="edu-card__title">O que é mudança climática?</div>
+            </div>
+          </a>
+          <a href="artigo.html" class="edu-card">
+            <div class="edu-card__thumb edu-card__thumb--blue">💧</div>
+            <div class="edu-card__info">
+              <div class="edu-card__category">Adaptação</div>
+              <div class="edu-card__title">Chuvas extremas: como se preparar</div>
+            </div>
+          </a>
+        </div>
+
+        <a href="artigo.html" class="edu-card">
+          <div class="edu-card__thumb edu-card__thumb--yellow">🌿</div>
+          <div class="edu-card__info">
+            <div class="edu-card__category">Mitigação</div>
+            <div class="edu-card__title">Pegada de carbono: o que posso fazer?</div>
+            <div class="edu-card__desc">Ações simples do dia a dia que reduzem emissões de CO₂.</div>
+          </div>
+        </a>
+
+        <div class="edu-row">
+          <a href="artigo.html" class="edu-card">
+            <div class="edu-card__thumb edu-card__thumb--pink">🔥</div>
+            <div class="edu-card__info">
+              <div class="edu-card__category">Alerta</div>
+              <div class="edu-card__title">Queimadas no Brasil</div>
+            </div>
+          </a>
+          <a href="artigo.html" class="edu-card">
+            <div class="edu-card__thumb edu-card__thumb--blue">📊</div>
+            <div class="edu-card__info">
+              <div class="edu-card__category">Política</div>
+              <div class="edu-card__title">Acordo de Paris</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="edu-row">
+          <a href="artigo.html" class="edu-card">
+            <div class="edu-card__thumb edu-card__thumb--orange">🧊</div>
+            <div class="edu-card__info">
+              <div class="edu-card__category">Impacto</div>
+              <div class="edu-card__title">Calotas polares e nível do mar</div>
+            </div>
+          </a>
+          <a href="artigo.html" class="edu-card">
+            <div class="edu-card__thumb edu-card__thumb--green">🌊</div>
+            <div class="edu-card__info">
+              <div class="edu-card__category">Risco</div>
+              <div class="edu-card__title">El Niño e desastres no Brasil</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="fact-box">
+          <div class="fact-box__label">💡 Sabia que…</div>
+          <div class="fact-box__text">
+            As atividades humanas aqueceram o planeta ~1,0°C acima dos níveis pré-industriais. (IPCC, 2018)
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Tab bar — item ativo: Aprender -->
+    <nav class="tab-bar">
+      <a href="home.html"     class="tab-item"><span class="tab-icon">🏠</span><span class="tab-label">Início</span></a>
+      <a href="alertas.html"  class="tab-item"><span class="tab-icon">🔔</span><span class="tab-label">Alertas</span></a>
+      <a href="mapa.html"     class="tab-item"><span class="tab-icon">🗺</span><span class="tab-label">Mapa</span></a>
+      <a href="aprender.html" class="tab-item active"><span class="tab-icon">📚</span><span class="tab-label">Aprender</span><span class="tab-dot"></span></a>
+      <a href="perfil.html"   class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Perfil</span></a>
+    </nav>
+  </main>
+
+</body>
+</html>

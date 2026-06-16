@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  ClimaSense — Tela: Reportar Ocorrência (Push)
+  ===============================================
+  Formulário para envio de reporte climático pela comunidade.
+  Campos: tipo de ocorrência, localização, descrição, foto e severidade.
+  Ao enviar, exibe confirmação por 2,5 s e retorna à tela anterior.
+
+  Tela do tipo Push — sem tab bar; botão Voltar no header.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimaSense — Reportar</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Grid de botões de seleção de tipo ── */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .type-btn {
+      background: var(--color-white);
+      border: 1.5px solid var(--color-gray-200);
+      border-radius: var(--radius-sm);
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    /* Estado selecionado */
+    .type-btn.selected {
+      border-color: var(--color-brand-mid);
+      background: var(--color-brand-pale);
+    }
+
+    .type-btn__icon  { font-size: 22px; display: block; margin-bottom: 4px; }
+    .type-btn__label { font-size: 12px; color: var(--color-gray-600); font-weight: 500; }
+
+    /* ── Área de upload de foto (simulada) ── */
+    .photo-area {
+      background: var(--color-gray-100);
+      border: 2px dashed var(--color-gray-200);
+      border-radius: var(--radius-sm);
+      height: 80px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 7px;
+      color: var(--color-gray-400);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* ── Toast de confirmação após envio ── */
+    .confirm-toast {
+      display: none;
+      background: var(--color-brand-pale);
+      border-radius: var(--radius-sm);
+      padding: 13px;
+      text-align: center;
+      color: var(--color-brand-dark);
+      font-weight: 600;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="../index.html"         >⏺ Splash</a>
+    <a href="home.html"          >🏠 Início</a>
+    <a href="alertas.html"       >🔔 Alertas</a>
+    <a href="detalhe-alerta.html">⚠ Detalhe Alerta</a>
+    <a href="mapa.html"          >🗺 Mapa</a>
+    <a href="aprender.html"      >📚 Aprender</a>
+    <a href="artigo.html"        >📖 Artigo</a>
+    <a href="reportar.html" class="active">📝 Reportar</a>
+    <a href="perfil.html"        >👤 Perfil</a>
+  </nav>
+
+  <main class="device">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="icons">●●● WiFi 🔋</div>
+    </div>
+
+    <!-- Push header -->
+    <div class="push-header">
+      <a href="javascript:history.back()" class="back-btn">← Voltar</a>
+      <h2>Reportar Ocorrência</h2>
+      <div class="meta">Contribua com dados climáticos locais</div>
+    </div>
+
+    <div class="screen-content">
+      <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+
+        <!-- Tipo de ocorrência -->
+        <div class="form-field">
+          <label>Tipo de Ocorrência</label>
+          <div class="type-grid">
+            <button class="type-btn selected" onclick="selectType(this)">
+              <span class="type-btn__icon">🌊</span>
+              <span class="type-btn__label">Alagamento</span>
+            </button>
+            <button class="type-btn" onclick="selectType(this)">
+              <span class="type-btn__icon">🌪</span>
+              <span class="type-btn__label">Vento forte</span>
+            </button>
+            <button class="type-btn" onclick="selectType(this)">
+              <span class="type-btn__icon">🔥</span>
+              <span class="type-btn__label">Queimada</span>
+            </button>
+            <button class="type-btn" onclick="selectType(this)">
+              <span class="type-btn__icon">⛰</span>
+              <span class="type-btn__label">Deslizamento</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Localização -->
+        <div class="form-field">
+          <label>Localização</label>
+          <input type="text" value="Setor Norte, Goiânia — GO">
+        </div>
+
+        <!-- Descrição -->
+        <div class="form-field">
+          <label>Descrição</label>
+          <textarea>Rua alagada na altura do cruzamento com a Av. T-7. Nível de água subindo.</textarea>
+        </div>
+
+        <!-- Foto -->
+        <div class="form-field">
+          <label>Foto (opcional)</label>
+          <div class="photo-area">📷 Toque para adicionar foto</div>
+        </div>
+
+        <!-- Severidade -->
+        <div class="form-field">
+          <label>Severidade</label>
+          <select>
+            <option>Leve — não compromete circulação</option>
+            <option selected>Moderado — afeta a área</option>
+            <option>Grave — risco imediato</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" onclick="submitReport()">Enviar Report</button>
+        <div class="confirm-toast" id="confirm-toast">✅ Report enviado! Obrigado por contribuir.</div>
+
+      </div>
+    </div>
+    <!-- Tela Push: sem tab bar -->
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

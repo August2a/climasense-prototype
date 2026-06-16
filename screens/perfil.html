@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!--
+  ClimaSense — Tela: Perfil
+  ==========================
+  Configurações de notificação do usuário (push, SMS, offline)
+  e histórico de contribuição (reports enviados, confirmados,
+  pessoas alertadas e conquistas desbloqueadas).
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimaSense — Perfil</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Cabeçalho com avatar e nome ── */
+    .profile-hero {
+      background: var(--color-brand-dark);
+      padding: 20px 18px 24px;
+      color: var(--color-white);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+
+    .avatar {
+      width: 64px; height: 64px;
+      background: var(--color-brand-accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 700; color: var(--color-white);
+      border: 3px solid rgba(255,255,255,0.25);
+    }
+
+    .profile-hero__name { font-size: 17px; font-weight: 700; }
+    .profile-hero__city { font-size: 12px; opacity: 0.65; }
+
+    /* ── Lista de preferências com toggle ── */
+    .pref-list {
+      background: var(--color-white);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .pref-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--color-gray-100);
+    }
+    .pref-item:last-child { border-bottom: none; }
+
+    .pref-item__label { font-size: 13px; color: var(--color-gray-800); }
+    .pref-item__sub   { font-size: 11px; color: var(--color-gray-400); margin-top: 2px; }
+
+    /* Toggle switch estático (sem interação no protótipo) */
+    .toggle {
+      width: 42px; height: 23px;
+      background: var(--color-brand-accent);
+      border-radius: var(--radius-full);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      right: 3px; top: 3px;
+      width: 17px; height: 17px;
+      background: var(--color-white);
+      border-radius: 50%;
+    }
+    .toggle--off             { background: var(--color-gray-200); }
+    .toggle--off::after      { right: auto; left: 3px; }
+
+    /* ── Cards de métricas de contribuição ── */
+    .contrib-grid { display: flex; gap: 8px; margin-top: 8px; }
+
+    .contrib-card {
+      flex: 1;
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .contrib-card__value { font-size: 22px; font-weight: 800; color: var(--color-brand-dark); }
+    .contrib-card__label { font-size: 11px; color: var(--color-gray-600); margin-top: 2px; }
+
+    /* ── Badges de conquista ── */
+    .badge-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 6px; }
+
+    .badge {
+      background: var(--color-brand-pale);
+      color: var(--color-brand-dark);
+      border-radius: var(--radius-full);
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="../index.html"         >⏺ Splash</a>
+    <a href="home.html"          >🏠 Início</a>
+    <a href="alertas.html"       >🔔 Alertas</a>
+    <a href="detalhe-alerta.html">⚠ Detalhe Alerta</a>
+    <a href="mapa.html"          >🗺 Mapa</a>
+    <a href="aprender.html"      >📚 Aprender</a>
+    <a href="artigo.html"        >📖 Artigo</a>
+    <a href="reportar.html"      >📝 Reportar</a>
+    <a href="perfil.html" class="active">👤 Perfil</a>
+  </nav>
+
+  <main class="device">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="icons">●●● WiFi 🔋</div>
+    </div>
+
+    <div class="screen-content">
+
+      <!-- Cabeçalho de perfil -->
+      <div class="profile-hero">
+        <div class="avatar">S</div>
+        <div class="profile-hero__name">Sergio Augusto</div>
+        <div class="profile-hero__city">📍 Goiânia, GO</div>
+      </div>
+
+      <!-- Preferências de notificação -->
+      <div class="section-label">Notificações</div>
+      <div style="padding:0 14px">
+        <div class="pref-list">
+          <div class="pref-item">
+            <div>
+              <div class="pref-item__label">Alertas push</div>
+              <div class="pref-item__sub">Notificações em tempo real</div>
+            </div>
+            <div class="toggle"></div>
+          </div>
+          <div class="pref-item">
+            <div>
+              <div class="pref-item__label">Alertas SMS</div>
+              <div class="pref-item__sub">Backup sem internet</div>
+            </div>
+            <div class="toggle"></div>
+          </div>
+          <div class="pref-item">
+            <div>
+              <div class="pref-item__label">Modo offline</div>
+              <div class="pref-item__sub">Dados em cache local</div>
+            </div>
+            <div class="toggle toggle--off"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Métricas de contribuição -->
+      <div class="section-label">Minha contribuição</div>
+      <div style="padding:0 14px">
+        <div class="card" style="padding:14px">
+          <div class="contrib-grid">
+            <div class="contrib-card">
+              <div class="contrib-card__value">12</div>
+              <div class="contrib-card__label">Reports enviados</div>
+            </div>
+            <div class="contrib-card">
+              <div class="contrib-card__value">4</div>
+              <div class="contrib-card__label">Confirmados</div>
+            </div>
+            <div class="contrib-card">
+              <div class="contrib-card__value">38</div>
+              <div class="contrib-card__label">Pessoas alertadas</div>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <div style="font-size:10px;color:var(--color-gray-400);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">
+              Conquistas
+            </div>
+            <div class="badge-row">
+              <span class="badge">🌿 Guardião do Clima</span>
+              <span class="badge">📡 Sensor Humano</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Configurações gerais -->
+      <div class="section-label">Configurações</div>
+      <div style="padding:0 14px 24px">
+        <div class="pref-list">
+          <div class="pref-item">
+            <div class="pref-item__label">Cidade monitorada</div>
+            <span style="font-size:12px;color:var(--color-brand-mid);font-weight:600">Goiânia, GO ›</span>
+          </div>
+          <div class="pref-item">
+            <div class="pref-item__label">Sobre o ClimaSense</div>
+            <span style="font-size:12px;color:var(--color-gray-400)">v1.0 ›</span>
+          </div>
+          <div class="pref-item">
+            <div class="pref-item__label">Privacidade e dados</div>
+            <span style="font-size:12px;color:var(--color-gray-400)">LGPD ›</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tab bar — item ativo: Perfil -->
+    <nav class="tab-bar">
+      <a href="home.html"     class="tab-item"><span class="tab-icon">🏠</span><span class="tab-label">Início</span></a>
+      <a href="alertas.html"  class="tab-item"><span class="tab-icon">🔔</span><span class="tab-label">Alertas</span></a>
+      <a href="mapa.html"     class="tab-item"><span class="tab-icon">🗺</span><span class="tab-label">Mapa</span></a>
+      <a href="aprender.html" class="tab-item"><span class="tab-icon">📚</span><span class="tab-label">Aprender</span></a>
+      <a href="perfil.html"   class="tab-item active"><span class="tab-icon">👤</span><span class="tab-label">Perfil</span><span class="tab-dot"></span></a>
+    </nav>
+  </main>
+
+</body>
+</html>

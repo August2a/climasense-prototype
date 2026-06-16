@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!--
+  ClimaSense — Tela: Splash
+  Ponto de entrada do protótipo.
+  Redireciona para screens/home.html após SPLASH_DURATION ms.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimaSense</title>
+  <link rel="stylesheet" href="screens/assets/style.css">
+  <style>
+    .splash-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; background: var(--color-brand-dark); }
+    .splash-logo   { font-size: 56px; opacity: 0; animation: fade-in 0.6s ease 0.2s forwards; }
+    .splash-title  { font-size: 32px; font-weight: 700; color: var(--color-white); letter-spacing: -0.5px; opacity: 0; animation: fade-in 0.6s ease 0.5s forwards; }
+    .splash-title em { font-style: normal; color: var(--color-brand-accent); }
+    .splash-subtitle { font-size: 13px; color: rgba(255,255,255,0.55); text-align: center; max-width: 240px; line-height: 1.5; opacity: 0; animation: fade-in 0.5s ease 0.8s forwards; }
+    .splash-progress { width: 160px; height: 3px; background: rgba(255,255,255,0.15); border-radius: var(--radius-full); overflow: hidden; opacity: 0; animation: fade-in 0.4s ease 1s forwards; margin-top: 8px; }
+    .splash-progress-bar { height: 100%; width: 0; background: var(--color-brand-accent); border-radius: var(--radius-full); animation: fill-bar 1.4s ease 1.1s forwards; }
+    @keyframes fade-in { to { opacity: 1; } }
+    @keyframes fill-bar { to { width: 100%; } }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <a href="index.html"                  class="active">⏺ Splash</a>
+    <a href="screens/home.html"                        >🏠 Início</a>
+    <a href="screens/alertas.html"                     >🔔 Alertas</a>
+    <a href="screens/detalhe-alerta.html"              >⚠ Detalhe</a>
+    <a href="screens/mapa.html"                        >🗺 Mapa</a>
+    <a href="screens/aprender.html"                    >📚 Aprender</a>
+    <a href="screens/artigo.html"                      >📖 Artigo</a>
+    <a href="screens/reportar.html"                    >📝 Reportar</a>
+    <a href="screens/perfil.html"                      >👤 Perfil</a>
+  </nav>
+
+  <main class="device">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="icons">●●● WiFi 🔋</div>
+    </div>
+    <div class="splash-screen">
+      <div class="splash-logo">🌿</div>
+      <div class="splash-title">Clima<em>Sense</em></div>
+      <p class="splash-subtitle">Monitoramento climático e alerta precoce<br>para municípios brasileiros</p>
+      <div class="splash-progress"><div class="splash-progress-bar"></div></div>
+    </div>
+  </main>
+
+  <script>
+    /** @const {number} Duração da splash em ms — alinhado com as animações CSS */
+    const SPLASH_DURATION = 2500;
+    setTimeout(() => { window.location.href = 'screens/home.html'; }, SPLASH_DURATION);
+  </script>
+</body>
+</html>

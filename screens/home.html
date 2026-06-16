@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<!--
+  ClimaSense — Tela: Início (Home)
+  =================================
+  Dashboard principal do aplicativo.
+  Exibe: nível de risco do dia, estatísticas globais
+  e lista de alertas recentes para a cidade do usuário.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimaSense — Início</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Card de risco do dia ── */
+    .risk-card {
+      margin: 14px 14px 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .risk-card__header {
+      background: var(--color-brand-mid);
+      padding: 14px 18px;
+      color: var(--color-white);
+    }
+
+    .risk-card__location-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.70;
+    }
+
+    .risk-card__city { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .risk-card__date { font-size: 11px; opacity: 0.65; margin-top: 2px; }
+
+    .risk-card__body {
+      padding: 14px 18px;
+      background: var(--color-white);
+    }
+
+    /* Linha com badge de criticidade + texto descritivo */
+    .risk-level {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .risk-badge {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .risk-badge--alto  { background: var(--color-danger-light);  color: #B91C1C; }
+    .risk-badge--medio { background: var(--color-warning-light); color: #B45309; }
+    .risk-badge--baixo { background: #D1FAE5;                   color: #065F46; }
+
+    .risk-level__title { font-size: 15px; font-weight: 700; color: var(--color-gray-800); }
+    .risk-level__desc  { font-size: 12px; color: var(--color-gray-400); margin-top: 2px; }
+
+    .risk-pills { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    /* ── Grid de estatísticas ── */
+    .stats-grid {
+      display: flex;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+
+    .stat-card {
+      flex: 1;
+      background: var(--color-white);
+      border-radius: var(--radius-sm);
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card__value { font-size: 20px; font-weight: 800; color: var(--color-brand-dark); line-height: 1; }
+    .stat-card__unit  { font-size: 9px;  color: var(--color-gray-400); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-card__label { font-size: 11px; color: var(--color-gray-600); margin-top: 3px; }
+
+    /* ── Lista de alertas recentes ── */
+    .alert-list {
+      padding: 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="../index.html"                        >⏺ Splash</a>
+    <a href="home.html"          class="active" >🏠 Início</a>
+    <a href="alertas.html"                      >🔔 Alertas</a>
+    <a href="detalhe-alerta.html"               >⚠ Detalhe Alerta</a>
+    <a href="mapa.html"                         >🗺 Mapa</a>
+    <a href="aprender.html"                     >📚 Aprender</a>
+    <a href="artigo.html"                       >📖 Artigo</a>
+    <a href="reportar.html"                     >📝 Reportar</a>
+    <a href="perfil.html"                       >👤 Perfil</a>
+  </nav>
+
+  <main class="device">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="icons">●●● WiFi 🔋</div>
+    </div>
+
+    <header class="app-header">
+      <div class="logo">🌿 Clima<em>Sense</em></div>
+      <div class="tagline">Monitoramento climático inteligente</div>
+    </header>
+
+    <div class="screen-content">
+
+      <!-- Card de risco do dia -->
+      <article class="risk-card card">
+        <div class="risk-card__header">
+          <div class="risk-card__location-label">Sua localização</div>
+          <div class="risk-card__city">Goiânia, GO</div>
+          <div class="risk-card__date">Segunda-feira, 15 de junho de 2026</div>
+        </div>
+        <div class="risk-card__body">
+          <div class="risk-level">
+            <div class="risk-badge risk-badge--medio">⚠</div>
+            <div>
+              <div class="risk-level__title">Risco Moderado</div>
+              <div class="risk-level__desc">Probabilidade de chuvas intensas nas próximas 6h</div>
+            </div>
+          </div>
+          <div class="risk-pills">
+            <span class="pill pill--warn">Chuva 78%</span>
+            <span class="pill">Vento 32 km/h</span>
+            <span class="pill">Temp 31°C</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Estatísticas globais -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card__value">1,0°C</div>
+          <div class="stat-card__unit">acima</div>
+          <div class="stat-card__label">média pré-industrial¹</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">38</div>
+          <div class="stat-card__unit">alertas</div>
+          <div class="stat-card__label">no Brasil hoje</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__value">5,8k</div>
+          <div class="stat-card__unit">reports</div>
+          <div class="stat-card__label">da comunidade</div>
+        </div>
+      </div>
+
+      <!-- Alertas recentes -->
+      <div class="section-label">Alertas recentes</div>
+      <div class="alert-list">
+
+        <a href="detalhe-alerta.html" class="list-item">
+          <div class="list-item__icon list-item__icon--red">🌊</div>
+          <div class="list-item__body">
+            <div class="list-item__title">Risco de Alagamento</div>
+            <div class="list-item__desc">Setor Norte — acumulado elevado</div>
+          </div>
+          <div class="list-item__time">14 min</div>
+        </a>
+
+        <a href="detalhe-alerta.html" class="list-item">
+          <div class="list-item__icon list-item__icon--yellow">🌪</div>
+          <div class="list-item__body">
+            <div class="list-item__title">Ventos Fortes</div>
+            <div class="list-item__desc">Rajadas acima de 60 km/h previstas</div>
+          </div>
+          <div class="list-item__time">1h</div>
+        </a>
+
+        <div class="list-item" style="opacity:.6">
+          <div class="list-item__icon list-item__icon--green">✅</div>
+          <div class="list-item__body">
+            <div class="list-item__title">Alerta Encerrado</div>
+            <div class="list-item__desc">Risco de queimadas — zona rural</div>
+          </div>
+          <div class="list-item__time">3h</div>
+        </div>
+
+      </div>
+
+      <p class="data-source">¹ Fonte: IPCC, 2018 — Global Warming of 1.5°C</p>
+    </div>
+
+    <!-- Tab bar — item ativo: Início -->
+    <nav class="tab-bar">
+      <a href="home.html"     class="tab-item active"><span class="tab-icon">🏠</span><span class="tab-label">Início</span><span class="tab-dot"></span></a>
+      <a href="alertas.html"  class="tab-item"><span class="tab-icon"><span class="tab-badge" data-count="3">🔔</span></span><span class="tab-label">Alertas</span></a>
+      <a href="mapa.html"     class="tab-item"><span class="tab-icon">🗺</span><span class="tab-label">Mapa</span></a>
+      <a href="aprender.html" class="tab-item"><span class="tab-icon">📚</span><span class="tab-label">Aprender</span></a>
+      <a href="perfil.html"   class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Perfil</span></a>
+    </nav>
+  </main>
+
+</body>
+</html>

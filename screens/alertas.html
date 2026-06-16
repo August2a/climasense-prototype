@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  ClimaSense — Tela: Central de Alertas
+  =======================================
+  Lista todos os alertas ativos classificados por criticidade
+  (Crítico, Moderado, Encerrado) para a região do usuário.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClimaSense — Alertas</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* ── Card de alerta expandido ── */
+    .alert-card {
+      background: var(--color-white);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-card h3 {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--color-gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    /* "A" grande como indicador visual de criticidade alta */
+    .alert-badge-text {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--color-danger);
+    }
+
+    /* Sub-lista de alertas moderados */
+    .alert-sub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .alert-sub-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--color-gray-100);
+      border-radius: var(--radius-sm);
+    }
+
+    .alert-sub-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+
+    .alert-sub-icon--yellow { background: var(--color-warning-light); }
+    .alert-sub-icon--gray   { background: var(--color-gray-100); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav-bar">
+    <a href="../index.html"                        >⏺ Splash</a>
+    <a href="home.html"                         >🏠 Início</a>
+    <a href="alertas.html"        class="active">🔔 Alertas</a>
+    <a href="detalhe-alerta.html"               >⚠ Detalhe Alerta</a>
+    <a href="mapa.html"                         >🗺 Mapa</a>
+    <a href="aprender.html"                     >📚 Aprender</a>
+    <a href="artigo.html"                       >📖 Artigo</a>
+    <a href="reportar.html"                     >📝 Reportar</a>
+    <a href="perfil.html"                       >👤 Perfil</a>
+  </nav>
+
+  <main class="device">
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <div class="icons">●●● WiFi 🔋</div>
+    </div>
+
+    <header class="app-header">
+      <div class="logo">🌿 Clima<em>Sense</em></div>
+      <div class="tagline">Monitoramento climático inteligente</div>
+    </header>
+
+    <div class="screen-content">
+      <div style="padding: 12px 14px 0; font-size:16px; font-weight:700; color:var(--color-gray-800)">Central de Alertas</div>
+      <div style="padding: 2px 14px 12px; font-size:11px; color:var(--color-gray-400)">Goiânia e região — atualizado agora</div>
+
+      <div style="padding: 0 14px; display:flex; flex-direction:column; gap:12px">
+
+        <!-- Alerta crítico -->
+        <div class="alert-card">
+          <h3>🔴 Crítico</h3>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <div class="alert-badge-text">A</div>
+            <div>
+              <div style="font-size:15px;font-weight:700;color:var(--color-gray-800)">Alagamento Iminente</div>
+              <div style="font-size:11px;color:var(--color-gray-400);margin-top:2px">Setor Norte · Emitido às 09:27</div>
+              <div style="margin-top:8px"><span class="pill pill--danger">Evacuação recomendada</span></div>
+            </div>
+          </div>
+          <p style="margin-top:10px;font-size:13px;color:var(--color-gray-600);line-height:1.55">
+            Sensores IoT registraram nível de rio acima do limiar crítico. Modelo de IA projeta transbordamento em até 2 horas. Defesa Civil notificada automaticamente.
+          </p>
+          <a href="detalhe-alerta.html" class="btn-primary" style="margin-top:10px">Ver detalhes completos</a>
+        </div>
+
+        <!-- Alertas moderados -->
+        <div class="alert-card">
+          <h3>🟡 Moderado</h3>
+          <div class="alert-sub-list">
+            <div class="alert-sub-item">
+              <div class="alert-sub-icon alert-sub-icon--yellow">🌪</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--color-gray-800)">Ventos Fortes</div>
+                <div style="font-size:11px;color:var(--color-gray-400);margin-top:2px">Rajadas até 62 km/h · Sudoeste · 2h</div>
+              </div>
+            </div>
+            <div class="alert-sub-item">
+              <div class="alert-sub-icon alert-sub-icon--yellow">🌡</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;color:var(--color-gray-800)">Onda de Calor</div>
+                <div style="font-size:11px;color:var(--color-gray-400);margin-top:2px">Temperatura máx. 37°C · Amanhã</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alertas encerrados -->
+        <div class="alert-card">
+          <h3>🟢 Encerrados</h3>
+          <div class="alert-sub-item" style="opacity:.55">
+            <div class="alert-sub-icon alert-sub-icon--gray">✓</div>
+            <div>
+              <div style="font-size:13px;font-weight:600;color:var(--color-gray-800)">Risco de Queimadas</div>
+              <div style="font-size:11px;color:var(--color-gray-400);margin-top:2px">Zona rural · Encerrado às 06:15</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="reportar.html" class="btn-primary btn-outline">+ Reportar ocorrência</a>
+      </div>
+
+      <div style="height:12px"></div>
+    </div>
+
+    <!-- Tab bar — item ativo: Alertas -->
+    <nav class="tab-bar">
+      <a href="home.html"     class="tab-item"><span class="tab-icon">🏠</span><span class="tab-label">Início</span></a>
+      <a href="alertas.html"  class="tab-item active"><span class="tab-icon">🔔</span><span class="tab-label">Alertas</span><span class="tab-dot"></span></a>
+      <a href="mapa.html"     class="tab-item"><span class="tab-icon">🗺</span><span class="tab-label">Mapa</span></a>
+      <a href="aprender.html" class="tab-item"><span class="tab-icon">📚</span><span class="tab-label">Aprender</span></a>
+      <a href="perfil.html"   class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Perfil</span></a>
+    </nav>
+  </main>
+
+</body>
+</html>
